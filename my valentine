@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Surprise</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Indie+Flower&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            text-align: center; 
+            background: linear-gradient(135deg, #fdf4f5 0%, #fce4ec 100%); 
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #4a4a4a;
+        }
+
+        /* Letter Screen */
+        #letter-interface { cursor: pointer; }
+        .envelope-icon { font-size: 100px; animation: float 3s ease-in-out infinite; display: block; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+        .instruction { margin-top: 20px; letter-spacing: 2px; text-transform: uppercase; font-size: 0.8rem; color: #880e4f; }
+
+        /* Main Question Screen */
+        #main-interface {
+            display: none; 
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            max-width: 400px;
+        }
+
+        /* The Final "Letter" Ending */
+        #final-letter {
+            display: none;
+            background-color: #fefaf6; /* Match the paper color in your image */
+            padding: 40px 30px;
+            max-width: 500px;
+            text-align: left;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            border-radius: 5px;
+        }
+
+        .heart-icon { font-size: 50px; margin-bottom: 10px; display: block; text-align: left; }
+        .my-carrot { font-family: 'Dancing Script', cursive; font-size: 2.2rem; margin-bottom: 30px; }
+        
+        .letter-body {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 40px;
+            text-align: justify;
+        }
+
+        .closing {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        .btn-container { display: flex; justify-content: center; gap: 15px; }
+        button { padding: 12px 25px; font-size: 16px; cursor: pointer; border: none; border-radius: 50px; transition: 0.2s; }
+        #yesBtn { background-color: #f06292; color: white; }
+        #noBtn { background-color: white; color: #ad1457; border: 1px solid #f8bbd0; }
+    </style>
+</head>
+<body>
+
+    <div id="letter-interface" onclick="openLetter()">
+        <span class="envelope-icon">💌</span>
+        <div class="instruction">For Your Eyes Only<br>Click to open</div>
+    </div>
+
+    <div id="main-interface">
+        <h1 id="question" style="font-weight: 400;">Will you be my Valentine? ❤️</h1>
+        <div class="btn-container">
+            <button id="yesBtn" onclick="celebrate()">Yes</button>
+            <button id="noBtn" onclick="handleNo()">No</button>
+        </div>
+    </div>
+
+    <div id="final-letter">
+        <div class="heart-icon">🖤</div>
+        <div class="my-carrot">my carrot</div>
+
+        <div class="letter-body">
+            to this day, i will always be close and loving towards you. 
+            though days may feel lonely at times, i want you to remember 
+            that you always have me by your side. regardless if i am busy or 
+            struggling i will always choose to be with you regardless. i love 
+            you more than anything in this temporary world. you will 
+            always be a permanent part of me that i will always cherish and 
+            take care of. thank you for being the greatest part of my life. i 
+            will always love and appreciate you for who you are, because 
+            you are perfect as is. i love you so much, my love. thank you for 
+            being my valentine and the perfect love that i will always 
+            cherish forever and ever. <3
+        </div>
+
+        <div class="closing">
+            with all the love in the world, i will<br>
+            always cherish you <3
+        </div>
+    </div>
+
+    <script>
+        let stage = 0;
+
+        function openLetter() {
+            document.getElementById('letter-interface').style.display = 'none';
+            document.getElementById('main-interface').style.display = 'block';
+        }
+
+        function handleNo() {
+            stage++;
+            const questionText = document.getElementById("question");
+            const yesBtn = document.getElementById("yesBtn");
+            
+            if (stage === 1) {
+                questionText.innerText = "Are you sure? 🥺";
+            } else if (stage === 2) {
+                questionText.innerText = "Are you REALLY sure? Think about it...";
+            } else {
+                questionText.innerText = "Will u be my valentinessssss, please! " + "🥺".repeat(Math.min(stage, 5));
+                let currentSize = parseInt(window.getComputedStyle(yesBtn).fontSize);
+                yesBtn.style.fontSize = (currentSize + 5) + "px";
+                yesBtn.style.padding = (currentSize / 2 + 5) + "px " + (currentSize + 10) + "px";
+            }
+        }
+
+        function celebrate() {
+            document.getElementById('main-interface').style.display = 'none';
+            document.getElementById('final-letter').style.display = 'block';
+            // Scroll to top in case the letter is long on mobile
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
